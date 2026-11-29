@@ -597,26 +597,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 # Mean = 8; SE = 6 / sqrt(64) = 0.75; bentuk mendekati normal (CLT, n = 64)
 1 - pnorm(9, mean = 8, sd = 0.75)   # z = 1.33 -> sekitar 0.0912
 ```
-
-Diketahui:
-μ = 8 menit
-σ = 6 menit
-n = 64
-
-Jawaban:
-Mean = 8
-
-Standard Error:
-SE = 6 / √64 = 0,75
-
-Karena n = 64, distribusi sampling rata-rata mendekati normal berdasarkan CLT.
-
-Peluang rata-rata lebih dari 9 menit:
-
-```{r}
-1 - pnorm(9, mean = 8, sd = 0.75)
-```
-Hasil = 0,0912 atau sekitar 9,12%.
+**Jawaban:** Mean distribusi sampling adalah 8 menit dengan SE = 6/√64 = 0,75 menit. Karena n = 64 cukup besar, menurut CLT distribusinya mendekati normal. Nilai z = (9 − 8)/0,75 = 1,33, sehingga P(x̄ > 9) sekitar 0,0912 atau 9,12%.
 
 **Soal B.** Survei 1.200 pemilih menunjukkan 54% mendukung sebuah kebijakan. Hitung CI 95% dan *margin of error*-nya.
 
@@ -626,23 +607,7 @@ p <- 0.54; n <- 1200
 moe <- qnorm(0.975) * sqrt(p * (1 - p) / n)   # 0.0282 -> +- 2.8 poin persentase
 p + c(-1, 1) * moe                             # 0.512 sampai 0.568
 ```
-Diketahui:
-p = 0,54
-n = 1.200
-
-Tingkat kepercayaan = 95%
-
-Jawaban:
-
-Menghitung margin of error:
-MOE = 1,96 × √(0,54 × (1 - 0,54) / 1.200)
-MOE = 0,0282
-
-Menghitung Confidence Interval:
-CI = 0,54 ± 0,0282
-CI = [0,512 ; 0,568]
-
-Jadi, CI 95% berada pada rentang 51,2% sampai 56,8%, dengan margin of error sekitar 2,8%.
+**Jawaban:** SE = √(0,54 × 0,46 / 1200) = 0,0144 dan margin of error = 1,96 × SE = 0,0282 atau ±2,8 poin persentase. Selang kepercayaan 95% adalah 51,2% sampai 56,8%.
 
 **Soal C.** Sepuluh pengukuran pH air limbah: 6,8; 7,1; 6,9; 7,4; 7,0; 6,7; 7,2; 7,3; 6,9; 7,1. Hitung CI 95% untuk rata-rata pH secara manual dengan distribusi t lalu periksa dengan `t.test()`.
 
@@ -653,36 +618,7 @@ ph <- c(6.8, 7.1, 6.9, 7.4, 7.0, 6.7, 7.2, 7.3, 6.9, 7.1)
 mean(ph) + c(-1, 1) * qt(0.975, 9) * sd(ph) / sqrt(10)   # 6.885 sampai 7.195
 t.test(ph)$conf.int
 ```
-
-Diketahui data pengukuran pH:
-```{r}
-ph <- c(6.8, 7.1, 6.9, 7.4, 7.0,
-        6.7, 7.2, 7.3, 6.9, 7.1)
-```
-
-Jawaban:
-
-Diperoleh:
-Mean = 7,04
-SD = 0,2171
-SE = 0,0687
-t kritis = 2,262
-
-Menghitung margin of error:
-MOE = 2,262 × 0,0687 = 0,155
-
-Menghitung Confidence Interval:
-CI = 7,04 ± 0,155
-CI = [6,885 ; 7,195]
-
-Kode R untuk memeriksa hasil:
-
-```{r}
-mean(ph) + c(-1, 1) * qt(0.975, 9) * sd(ph) / sqrt(10)
-
-t.test(ph)$conf.int
-```
-Jadi, CI 95% untuk rata-rata pH berada pada rentang 6,885 sampai 7,195.
+**Jawaban:** Rata-rata pH = 7,04, s = 0,2221, dan SE = 0,0702. Dengan t(0,975; 9) = 2,262, margin of error = 0,159. Selang kepercayaan 95% untuk rata-rata pH adalah 6,881 sampai 7,199.
 
 **Soal D.** Sebuah media menulis: "Dengan CI 95% [62%, 68%], berarti 95% warga memiliki tingkat kepuasan antara 62% dan 68%." Perbaiki tafsiran ini.
 
@@ -692,12 +628,7 @@ Jadi, CI 95% untuk rata-rata pH berada pada rentang 6,885 sampai 7,195.
 # populasi berada antara 62% dan 68%." CI menaksir PARAMETER populasi (proporsi yang puas),
 # bukan rentang nilai individu.
 ```
-
-Jawaban:
-Tafsiran tersebut kurang tepat karena Confidence Interval (CI) digunakan untuk memperkirakan parameter populasi, bukan rentang nilai setiap individu.
-
-Tafsiran yang benar:
-"Kami 95% yakin bahwa proporsi warga yang puas di seluruh populasi berada antara 62% dan 68%."
+**Jawaban:** Tafsiran tersebut keliru. Tafsiran yang benar: kita 95% yakin bahwa proporsi warga yang puas di seluruh populasi berada antara 62% dan 68%. Selang kepercayaan menaksir parameter populasi, bukan tingkat kepuasan tiap warga.
 
 ---
 
