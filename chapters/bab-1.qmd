@@ -608,6 +608,41 @@ ph <- c(6.8, 7.1, 6.9, 7.4, 7.0, 6.7, 7.2, 7.3, 6.9, 7.1)
 mean(ph) + c(-1, 1) * qt(0.975, 9) * sd(ph) / sqrt(10)   # 6.881 sampai 7.199
 t.test(ph)$conf.int
 ```
+**Soal C.**
+Diketahui data pengukuran pH air limbah:
+
+```r
+ph <- c(6.8, 7.1, 6.9, 7.4, 7.0,
+        6.7, 7.2, 7.3, 6.9, 7.1)
+```
+
+Jawaban:
+
+Diperoleh:
+- Mean = 7.04
+- SD = 0.2221
+- SE = 0.0702
+- t kritis = 2.262
+
+Menghitung margin of error:
+
+MOE = 2.262 × 0.0702 = 0.159
+
+Menghitung Confidence Interval:
+
+CI = 7.04 ± 0.159
+
+CI = [6.881 ; 7.199]
+
+Kode R untuk memeriksa hasil:
+
+```r
+mean(ph) + c(-1, 1) * qt(0.975, 9) * sd(ph) / sqrt(10)
+
+t.test(ph)$conf.int
+```
+
+Jadi, CI 95% untuk rata-rata pH berada pada rentang 6.881 sampai 7.199.
 
 **Soal D.** Sebuah media menulis: "Dengan CI 95% [62%, 68%], berarti 95% warga memiliki tingkat kepuasan antara 62% dan 68%." Perbaiki tafsiran ini.
 

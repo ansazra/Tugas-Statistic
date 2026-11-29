@@ -1,12 +1,12 @@
 ---
 # title: "Kata Pengantar"
 author: "Anisa Zahra"
-description: "Deskripsi Singkat"
+description: "Buku ini berisi materi Introduction to Statistics yang membahas konsep dasar statistika, distribusi sampling, estimasi, dan uji hipotesis. Materi dilengkapi dengan penjelasan, rumus, contoh perhitungan, kode R, serta latihan untuk membantu memahami penerapan statistika dalam analisis data."
 ---
 
 # Kata Pengantar {.unnumbered}
 
-Puji syukur kepada Tuhan Yang Maha Esa atas rahmat-Nya sehingga buku **Introduction to Statistics** ini dapat disusun. Buku ini merupakan kumpulan tugas praktikum yang mendokumentasikan proses pembelajaran pada mata kuliah Introduction to Statistics.
+Puji syukur kepada Tuhan Yang Maha Esa atas rahmat-Nya sehingga buku **Introduction to Statistics** ini dapat disusun. Buku ini merupakan kumpulan tugas praktikum yang mendokumentasikan proses pembelajaran pada mata kuliah Statistics.
 
 Pembahasan dalam buku ini meliputi distribusi sampling dan estimasi, serta konsep dan uji hipotesis. Materi disajikan secara bertahap melalui penjelasan konsep, penerapan kode R, visualisasi data, studi kasus, dan latihan, sehingga hubungan antara teori dan praktik dapat dipahami dengan lebih baik.
 
