@@ -1,11 +1,11 @@
-# Distribusi Sampling
+# Sampling Distribution dan Estimasi
 
 ```{r}
 #| include: false
 library(knitr)
 ```
 
-## Tiga Distribusi yang Harus Dibedakan
+# Tiga Distribusi yang Harus Dibedakan
 
 | Distribusi | Isinya | Jumlah nilai | Contoh |
 |:-----------|:------:|:------------:|:-------|
@@ -15,7 +15,7 @@ library(knitr)
 
 Distribusi sampling adalah konsep **teoretis**: dalam praktik kita hanya memiliki satu sampel. Namun dengan simulasi kita dapat "melihatnya".
 
-### Populasi Simulasi
+## Populasi Simulasi
 Kita memakai populasi **20.000 mahasiswa** dengan variabel **waktu layar harian** (jam) yang **menjulur kanan** -- bentuk yang sengaja dipilih jauh dari lonceng.
 
 ```{r}
@@ -53,7 +53,7 @@ Populasi dan satu sampel sama-sama menjulur kanan, tetapi **distribusi rata-rata
 
 ---
 
-## Distribusi Sampling Rata-rata Sampel
+# Distribusi Sampling Rata-rata Sampel
 
 Untuk sampel acak berukuran $n$ dari populasi dengan mean $\mu$ dan simpangan baku $\sigma$:
 
@@ -75,7 +75,7 @@ Hasil simulasi hampir persis sama dengan teori.
 
 > **Koreksi populasi terhingga.** Rumus $\sigma/\sqrt{n}$ mengasumsikan populasi sangat besar dibanding sampel. Jika sampel mencapai lebih dari sekitar 5% populasi (tanpa pengembalian), SE dikalikan faktor $\sqrt{\frac{N-n}{N-1}}$. Pada contoh ini $n/N = 0{,}2\%$, sehingga koreksi dapat diabaikan.
 
-### Pengaruh Ukuran Sampel
+## Pengaruh Ukuran Sampel
 
 ```{r, fig.width=12, fig.height=4.5, out.width="100%"}
 set.seed(2)
@@ -99,7 +99,7 @@ Kurva merah adalah distribusi normal dengan mean $\mu$ dan SD $\sigma/\sqrt{n}$.
 
 ---
 
-## Central Limit Theorem (CLT)
+# Central Limit Theorem (CLT)
 
 > **Central Limit Theorem.** Jika sampel acak berukuran $n$ diambil dari populasi **sembarang bentuk** dengan mean $\mu$ dan simpangan baku $\sigma$ (terhingga), maka untuk $n$ yang cukup besar, distribusi sampling $\bar{x}$ **mendekati normal**:
 >
@@ -107,7 +107,7 @@ Kurva merah adalah distribusi normal dengan mean $\mu$ dan SD $\sigma/\sqrt{n}$.
 
 CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam statistika inferensial -- bukan karena data selalu normal, tetapi karena **rata-rata** dari data cenderung normal.
 
-### Demonstrasi pada Tiga Bentuk Populasi 
+## Demonstrasi pada Tiga Bentuk Populasi 
 
 ```{r, fig.width=10, fig.height=9, out.width="100%"}
 set.seed(3)
@@ -140,7 +140,7 @@ par(mfrow = c(1, 1), mar = c(5, 4, 4, 2) + 0.1)
 
 Baris pertama adalah populasi; baris berikutnya adalah distribusi sampling $\bar{x}$ untuk $n = 2, 5,$ dan $30$. Populasi **seragam** sudah tampak lonceng pada $n = 5$; populasi **bimodal** masih bergelombang pada $n = 2$ tetapi lonceng pada $n = 30$; populasi **menjulur kanan** membutuhkan $n$ terbesar untuk menghilangkan kemencengannya.
 
-### Seberapa Besar "Cukup Besar"?
+## Seberapa Besar "Cukup Besar"?
 
 | Bentuk populasi | Ukuran sampel yang biasanya cukup |
 |:------|:------|
@@ -159,7 +159,7 @@ data.frame(n = c(2, 5, 10, 30, 100),
 
 Kemencengan distribusi $\bar{x}$ menyusut kira-kira sebanding dengan $1/\sqrt{n}$.
 
-### Menghitung Peluang dengan CLT
+## Menghitung Peluang dengan CLT
 
 **Contoh:** Jika diambil sampel acak 40 mahasiswa, berapa peluang rata-rata waktu layarnya melebihi 5,5 jam?
 
@@ -183,7 +183,7 @@ Individu sangat bervariasi, tetapi **rata-rata** dari banyak individu jauh lebih
 
 ---
 
-## Distribusi Sampling Proporsi Sampel
+# Distribusi Sampling Proporsi Sampel
 
 Untuk variabel kategorik biner (Ya/Tidak), statistik yang dipakai adalah proporsi sampel $\hat{p} = x/n$.
 
@@ -598,6 +598,26 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 1 - pnorm(9, mean = 8, sd = 0.75)   # z = 1.33 -> sekitar 0.0912
 ```
 
+Diketahui:
+μ = 8 menit
+σ = 6 menit
+n = 64
+
+Jawaban:
+Mean = 8
+
+Standard Error:
+SE = 6 / √64 = 0,75
+
+Karena n = 64, distribusi sampling rata-rata mendekati normal berdasarkan CLT.
+
+Peluang rata-rata lebih dari 9 menit:
+
+```{r}
+1 - pnorm(9, mean = 8, sd = 0.75)
+```
+Hasil = 0,0912 atau sekitar 9,12%.
+
 **Soal B.** Survei 1.200 pemilih menunjukkan 54% mendukung sebuah kebijakan. Hitung CI 95% dan *margin of error*-nya.
 
 ```{r}
@@ -606,6 +626,23 @@ p <- 0.54; n <- 1200
 moe <- qnorm(0.975) * sqrt(p * (1 - p) / n)   # 0.0282 -> +- 2.8 poin persentase
 p + c(-1, 1) * moe                             # 0.512 sampai 0.568
 ```
+Diketahui:
+p = 0,54
+n = 1.200
+
+Tingkat kepercayaan = 95%
+
+Jawaban:
+
+Menghitung margin of error:
+MOE = 1,96 × √(0,54 × (1 - 0,54) / 1.200)
+MOE = 0,0282
+
+Menghitung Confidence Interval:
+CI = 0,54 ± 0,0282
+CI = [0,512 ; 0,568]
+
+Jadi, CI 95% berada pada rentang 51,2% sampai 56,8%, dengan margin of error sekitar 2,8%.
 
 **Soal C.** Sepuluh pengukuran pH air limbah: 6,8; 7,1; 6,9; 7,4; 7,0; 6,7; 7,2; 7,3; 6,9; 7,1. Hitung CI 95% untuk rata-rata pH secara manual dengan distribusi t lalu periksa dengan `t.test()`.
 
@@ -617,6 +654,36 @@ mean(ph) + c(-1, 1) * qt(0.975, 9) * sd(ph) / sqrt(10)   # 6.885 sampai 7.195
 t.test(ph)$conf.int
 ```
 
+Diketahui data pengukuran pH:
+```{r}
+ph <- c(6.8, 7.1, 6.9, 7.4, 7.0,
+        6.7, 7.2, 7.3, 6.9, 7.1)
+```
+
+Jawaban:
+
+Diperoleh:
+Mean = 7,04
+SD = 0,2171
+SE = 0,0687
+t kritis = 2,262
+
+Menghitung margin of error:
+MOE = 2,262 × 0,0687 = 0,155
+
+Menghitung Confidence Interval:
+CI = 7,04 ± 0,155
+CI = [6,885 ; 7,195]
+
+Kode R untuk memeriksa hasil:
+
+```{r}
+mean(ph) + c(-1, 1) * qt(0.975, 9) * sd(ph) / sqrt(10)
+
+t.test(ph)$conf.int
+```
+Jadi, CI 95% untuk rata-rata pH berada pada rentang 6,885 sampai 7,195.
+
 **Soal D.** Sebuah media menulis: "Dengan CI 95% [62%, 68%], berarti 95% warga memiliki tingkat kepuasan antara 62% dan 68%." Perbaiki tafsiran ini.
 
 ```{r}
@@ -626,7 +693,14 @@ t.test(ph)$conf.int
 # bukan rentang nilai individu.
 ```
 
+Jawaban:
+Tafsiran tersebut kurang tepat karena Confidence Interval (CI) digunakan untuk memperkirakan parameter populasi, bukan rentang nilai setiap individu.
+
+Tafsiran yang benar:
+"Kami 95% yakin bahwa proporsi warga yang puas di seluruh populasi berada antara 62% dan 68%."
+
 ---
+
 # Kesalahan Umum dalam Sampling Distribution dan Estimasi
 
 1. **Menyamakan distribusi sampel dengan distribusi sampling** -- yang pertama berisi data individu, yang kedua berisi statistik dari banyak sampel.
