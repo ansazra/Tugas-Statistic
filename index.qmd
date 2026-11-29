@@ -21,7 +21,7 @@ Penulis
 
 ![Foto Anisa Zahra](images/author/Anisa.jpeg){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
 
-**[Anisa Zahra](www.linkedin.com/in/anisa-zahra-a0a7b73a6)** Sains Data Student | I am a Data Science student at Institut Teknologi Sains Bandung (ITSB) with an interest in data, technology, and analytical thinking. I enjoy learning how data can be explored and transformed into useful information. Through my studies, I am developing my skills in statistics, programming, and data analysis to support my future journey in the data field. 
+**[Anisa Zahra](https://www.linkedin.com/in/anisa-zahra-a0a7b73a6/)** Sains Data Student | I am a Data Science student at Institut Teknologi Sains Bandung (ITSB) with an interest in data, technology, and analytical thinking. I enjoy learning how data can be explored and transformed into useful information. Through my studies, I am developing my skills in statistics, programming, and data analysis to support my future journey in the data field. 
 
 
 ## Ucapan Terima Kasih
@@ -34,6 +34,6 @@ Dalam penyusunan buku ini, saya mengucapkan terima kasih kepada:
 
 ## Masukan & Saran 
 
-Semua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Ebook Quarto Template ini kedepannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilahkan melalui kontak dibawah ini!
+Masukan dan saran untuk perbaikan buku ini dapat disampaikan melalui email berikut.
 
 **Email:** anisazahrapwd@gmail.com
