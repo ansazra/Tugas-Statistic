@@ -509,6 +509,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 #     Jika pemeriksa curiga kadar gula melebihi label: H0: mu <= 10 vs H1: mu > 10 (kanan).
 #     Rumusan bergantung pada klaim yang ingin dibuktikan.
 ```
+**Jawaban:** (1) H0: μ = 200 dan H1: μ ≠ 200 (dua arah). (2) H0: μ ≤ 70 dan H1: μ > 70 (kanan). (3) H0: μ ≥ 10 dan H1: μ < 10 (kiri), karena yang ingin dibuktikan adalah kadar gula kurang dari 10 g.
 
 **Soal B.** Uji dua arah menghasilkan $z = 1{,}80$. Hitung *p-value* dan keputusan pada $\alpha = 0{,}05$ dan 0,10. Bagaimana jika ujinya satu arah kanan?
 
@@ -517,6 +518,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 2 * (1 - pnorm(1.80))  # 0.0719 -> gagal tolak (0.05), tolak (0.10)
 1 - pnorm(1.80)        # 0.0359 -> tolak pada 0.05 (jika arah kanan ditetapkan SEBELUM melihat data)
 ```
+**Jawaban:** Untuk uji dua arah, p-value = 0,0719, sehingga gagal menolak H0 pada α = 0,05 tetapi menolak H0 pada α = 0,10. Untuk uji satu arah kanan, p-value = 0,0359, sehingga H0 ditolak pada kedua taraf, asalkan arah uji ditentukan sebelum melihat data.
 
 **Soal C.** Seorang analis melaporkan: "*p-value* = 0,23, jadi terbukti kampanye iklan tidak berpengaruh terhadap penjualan." Kritik pernyataan ini.
 
@@ -527,6 +529,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 # (sampel kecil). Laporkan selang kepercayaan besar efek untuk melihat rentang pengaruh
 # yang masih masuk akal.
 ```
+**Jawaban:** Pernyataan tersebut keliru. P-value 0,23 hanya berarti bukti belum cukup untuk menyatakan ada pengaruh, bukan membuktikan tidak ada pengaruh. Bisa jadi power uji rendah, sehingga besar efek dan selang kepercayaannya perlu dilaporkan.
 
 **Soal D.** Sebuah tim menguji 15 variasi warna tombol terhadap warna lama, masing-masing dengan $\alpha = 0{,}05$, dan melaporkan satu variasi yang "signifikan" ($p = 0{,}03$). Berapa peluang setidaknya satu hasil signifikan jika sebenarnya tidak ada variasi yang lebih baik? Apakah temuan itu meyakinkan dengan koreksi Bonferroni?
 
@@ -535,6 +538,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 1 - 0.95^15  # sekitar 0.537 -> lebih dari separuh kemungkinan ada "temuan" palsu
 0.05 / 15    # batas Bonferroni = 0.0033; p = 0.03 > 0.0033 -> TIDAK signifikan setelah koreksi
 ```
+**Jawaban:** Dengan asumsi 15 uji saling independen, peluang setidaknya satu hasil signifikan palsu adalah 1 − 0,95¹⁵ = 0,537. Batas Bonferroni adalah 0,05/15 = 0,0033. Karena p = 0,03 lebih besar dari batas itu, temuan tersebut tidak signifikan setelah koreksi.
 
 ## Kesalahan Umum dalam Uji Hipotesis
 
