@@ -589,6 +589,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 # Mean = 8; SE = 6 / sqrt(64) = 0.75; bentuk mendekati normal (CLT, n = 64)
 1 - pnorm(9, mean = 8, sd = 0.75)   # z = 1.33 -> sekitar 0.0912
 ```
+**Jawaban:** Distribusi sampling $\bar{x}$ memiliki mean 8 menit dan $SE = 6/\sqrt{64} = 0{,}75$ menit. Meskipun populasinya menjulur kanan, bentuk distribusi sampling mendekati normal karena $n = 64$ cukup besar (Central Limit Theorem). Dengan $z = (9 - 8)/0{,}75 = 1{,}33$, diperoleh $P(\bar{x} > 9) \approx 0{,}0912$. Artinya, peluang rata-rata waktu tunggu dari 64 panggilan melebihi 9 menit sekitar 9,12%.
 
 **Soal B.** Survei 1.200 pemilih menunjukkan 54% mendukung sebuah kebijakan. Hitung CI 95% dan *margin of error*-nya.
 
@@ -598,6 +599,7 @@ p <- 0.54; n <- 1200
 moe <- qnorm(0.975) * sqrt(p * (1 - p) / n)   # 0.0282 -> +- 2.8 poin persentase
 p + c(-1, 1) * moe                             # 0.512 sampai 0.568
 ```
+**Jawaban:** Dengan $\hat{p} = 0{,}54$ dan $n = 1200$, diperoleh *margin of error* sekitar 0,0282 atau $\pm 2{,}8$ poin persentase, sehingga CI 95% adalah 51,2% sampai 56,8%. Kami 95% yakin proporsi pemilih di populasi yang mendukung kebijakan tersebut berada dalam rentang itu. Karena seluruh rentang berada di atas 50%, data mendukung bahwa pendukung kebijakan merupakan mayoritas.
 
 **Soal C.** Sepuluh pengukuran pH air limbah: 6,8; 7,1; 6,9; 7,4; 7,0; 6,7; 7,2; 7,3; 6,9; 7,1. Hitung CI 95% untuk rata-rata pH secara manual dengan distribusi t lalu periksa dengan `t.test()`.
 
@@ -608,7 +610,6 @@ ph <- c(6.8, 7.1, 6.9, 7.4, 7.0, 6.7, 7.2, 7.3, 6.9, 7.1)
 mean(ph) + c(-1, 1) * qt(0.975, 9) * sd(ph) / sqrt(10)   # 6.881 sampai 7.199
 t.test(ph)$conf.int
 ```
-**Soal C.**
 Diketahui data pengukuran pH air limbah:
 
 ```r
@@ -652,6 +653,7 @@ Jadi, CI 95% untuk rata-rata pH berada pada rentang 6.881 sampai 7.199.
 # populasi berada antara 62% dan 68%." CI menaksir PARAMETER populasi (proporsi yang puas),
 # bukan rentang nilai individu.
 ```
+**Jawaban:** Tafsiran tersebut keliru karena selang kepercayaan menaksir parameter populasi, bukan menunjukkan rentang nilai kepuasan tiap warga. Tafsiran yang benar: kami 95% yakin bahwa proporsi warga yang puas di seluruh populasi berada antara 62% dan 68%. Tingkat 95% berarti jika pengambilan sampel diulang berkali-kali dengan prosedur yang sama, sekitar 95% selang yang terbentuk akan memuat proporsi populasi yang sebenarnya.
 
 ## Kesalahan Umum dalam Sampling Distribution dan Estimasi
 

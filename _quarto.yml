@@ -15,16 +15,6 @@ book:
   cover-image: images/Cover-Anisa.png
   repo-url: https://github.com/ansazra/Tugas-Statistic
   repo-actions: [edit, issue]
-  sidebar:
-    tools:
-      - icon: file-pdf
-        href: Quarto-Template.pdf
-        text: Pratinjau PDF
-        aria-label: Pratinjau PDF
-      - icon: journal
-        href: epub-reader.html
-        text: Pratinjau EPUB
-        aria-label: Pratinjau EPUB
   chapters:
     - index.qmd
     - chapters/bab-1.qmd

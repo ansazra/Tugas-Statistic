@@ -173,9 +173,7 @@ window.Quarto = {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Introduction to Statistics</a> 
-        <div class="sidebar-tools-main tools-wide">
-    <a href="../Quarto-Template.pdf" title="Pratinjau PDF" class="quarto-navigation-tool px-1" aria-label="Pratinjau PDF"><i class="bi bi-file-pdf"></i></a>
-    <a href="../epub-reader.html" title="Pratinjau EPUB" class="quarto-navigation-tool px-1" aria-label="Pratinjau EPUB"><i class="bi bi-journal"></i></a>
+        <div class="sidebar-tools-main">
     <a href="https://github.com/ansazra/Tugas-Statistic" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
 </div>
     </div>
@@ -1344,6 +1342,7 @@ attr(,"conf.level")
 <pre><code>[1] 0.09121122</code></pre>
 </div>
 </div>
+<p><strong>Jawaban:</strong> Distribusi sampling <span class="math inline">\(\bar{x}\)</span> memiliki mean 8 menit dan <span class="math inline">\(SE = 6/\sqrt{64} = 0{,}75\)</span> menit. Meskipun populasinya menjulur kanan, bentuk distribusi sampling mendekati normal karena <span class="math inline">\(n = 64\)</span> cukup besar (Central Limit Theorem). Dengan <span class="math inline">\(z = (9 - 8)/0{,}75 = 1{,}33\)</span>, diperoleh <span class="math inline">\(P(\bar{x} &gt; 9) \approx 0{,}0912\)</span>. Artinya, peluang rata-rata waktu tunggu dari 64 panggilan melebihi 9 menit sekitar 9,12%.</p>
 <p><strong>Soal B.</strong> Survei 1.200 pemilih menunjukkan 54% mendukung sebuah kebijakan. Hitung CI 95% dan <em>margin of error</em>-nya.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
@@ -1354,6 +1353,7 @@ attr(,"conf.level")
 <pre><code>[1] 0.511801 0.568199</code></pre>
 </div>
 </div>
+<p><strong>Jawaban:</strong> Dengan <span class="math inline">\(\hat{p} = 0{,}54\)</span> dan <span class="math inline">\(n = 1200\)</span>, diperoleh <em>margin of error</em> sekitar 0,0282 atau <span class="math inline">\(\pm 2{,}8\)</span> poin persentase, sehingga CI 95% adalah 51,2% sampai 56,8%. Kami 95% yakin proporsi pemilih di populasi yang mendukung kebijakan tersebut berada dalam rentang itu. Karena seluruh rentang berada di atas 50%, data mendukung bahwa pendukung kebijakan merupakan mayoritas.</p>
 <p><strong>Soal C.</strong> Sepuluh pengukuran pH air limbah: 6,8; 7,1; 6,9; 7,4; 7,0; 6,7; 7,2; 7,3; 6,9; 7,1. Hitung CI 95% untuk rata-rata pH secara manual dengan distribusi t lalu periksa dengan <code>t.test()</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>ph <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">6.8</span>, <span class="fl">7.1</span>, <span class="fl">6.9</span>, <span class="fl">7.4</span>, <span class="fl">7.0</span>, <span class="fl">6.7</span>, <span class="fl">7.2</span>, <span class="fl">7.3</span>, <span class="fl">6.9</span>, <span class="fl">7.1</span>)</span>
@@ -1370,7 +1370,7 @@ attr(,"conf.level")
 [1] 0.95</code></pre>
 </div>
 </div>
-<p><strong>Soal C.</strong> Diketahui data pengukuran pH air limbah:</p>
+<p>Diketahui data pengukuran pH air limbah:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>ph <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">6.8</span>, <span class="fl">7.1</span>, <span class="fl">6.9</span>, <span class="fl">7.4</span>, <span class="fl">7.0</span>,</span>
 <span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>        <span class="fl">6.7</span>, <span class="fl">7.2</span>, <span class="fl">7.3</span>, <span class="fl">6.9</span>, <span class="fl">7.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Jawaban:</p>
@@ -1392,6 +1392,7 @@ attr(,"conf.level")
 <span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a><span class="co"># populasi berada antara 62% dan 68%." CI menaksir PARAMETER populasi (proporsi yang puas),</span></span>
 <span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="co"># bukan rentang nilai individu.</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p><strong>Jawaban:</strong> Tafsiran tersebut keliru karena selang kepercayaan menaksir parameter populasi, bukan menunjukkan rentang nilai kepuasan tiap warga. Tafsiran yang benar: kami 95% yakin bahwa proporsi warga yang puas di seluruh populasi berada antara 62% dan 68%. Tingkat 95% berarti jika pengambilan sampel diulang berkali-kali dengan prosedur yang sama, sekitar 95% selang yang terbentuk akan memuat proporsi populasi yang sebenarnya.</p>
 </section>
 </section>
 <section id="kesalahan-umum-dalam-sampling-distribution-dan-estimasi" class="level2" data-number="1.10">
