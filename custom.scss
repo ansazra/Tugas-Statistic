@@ -1,0 +1,15 @@
+/*-- scss:defaults --*/
+$primary:        #d63384;
+$link-color:     #d63384;
+$body-color:     #1b1b1f;
+$navbar-bg:      #121417;
+$navbar-fg:      #ffffff;
+$sidebar-bg:     #effbfa;
+$code-bg:        #f6fbfb;
+
+/*-- scss:rules --*/
+h1, h2 { border-bottom: 3px solid #a8ecea; padding-bottom: .3rem; }
+h2 { border-left: 5px solid #d63384; padding-left: .6rem; border-bottom: none; }
+.sidebar-item .active { background: #a8ecea; border-left: 4px solid #d63384; }
+.callout-note { border-left-color: #d63384 !important; }
+pre { border-left: 4px solid #a8ecea; }

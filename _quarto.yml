@@ -30,7 +30,7 @@ link-citations: true
 
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, custom.scss]
     css: assets/style.css
     toc: true
     toc-depth: 3
