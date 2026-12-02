@@ -12,9 +12,18 @@ book:
   author: "Anisa Zahra 52260046"
   date: today
   description: "Kumpulan tugas praktikum Statistik"
+  output-file: "Tugas-Statistik"
   cover-image: images/Cover-Anisa.png
   repo-url: https://github.com/ansazra/Tugas-Statistic
   repo-actions: [edit, issue]
+  sidebar:
+    tools:
+      - icon: file-pdf
+        href: Tugas-Statistik.pdf
+        text: Pratinjau PDF
+      - icon: journal
+        href: epub-reader.html
+        text: Pratinjau EPUB
   chapters:
     - index.qmd
     - chapters/bab-1.qmd
@@ -51,7 +60,7 @@ format:
     number-sections: true
     toc: true
   epub:
-    cover-image: images/Cover.png
+    cover-image: images/Cover-Anisa.png
 
 execute:
   freeze: auto
