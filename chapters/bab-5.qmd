@@ -1,5 +1,10 @@
 # Two-Way ANOVA
 
+```{r}
+#| include: false
+library(knitr)
+```
+
 Two-Way ANOVA merupakan metode statistik yang digunakan untuk menganalisis pengaruh dua faktor sekaligus terhadap satu variabel dependen numerik. Selain menguji pengaruh masing-masing faktor (efek utama), metode ini juga menguji apakah pengaruh satu faktor bergantung pada taraf faktor lainnya (efek interaksi). Praktikum ini hanya menggunakan *base* R (tidak memerlukan instalasi paket tambahan).
 
 Sebagai contoh, sebuah tim pemasaran ingin tahu apakah **format iklan** (video atau gambar) memengaruhi tingkat klik, dan apakah **platform** (Instagram, TikTok, YouTube) juga berpengaruh. Mereka bisa menjalankan dua One-Way ANOVA terpisah, tetapi itu akan melewatkan pertanyaan yang paling menarik: **apakah format terbaik bergantung pada platformnya?** Mungkin video unggul di TikTok, tetapi gambar sama baiknya di Instagram.
